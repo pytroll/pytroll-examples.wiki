@@ -66,25 +66,25 @@ a) Create the container folder and copy the files
 
 c) Execute the running command 
 
-` docker run \ `
+` docker run \
 
-` --name trollflow2 \ `
+--name trollflow2 \
 
-` -e LOCAL_USER_ID=id -u $USER \ `
+-e LOCAL_USER_ID=id -u $USER \
 
-` --mount type=bind,source=pwd/config_seviri_hrit/,target=/mnt/config/ \ `
+--mount type=bind,source=pwd/config_seviri_hrit/,target=/mnt/config/ \
 
-` --mount type=bind,source=pwd/logs/,target=/mnt/logs/ \ `
+--mount type=bind,source=pwd/logs/,target=/mnt/logs/ \
 
-` --mount type=bind,source=pwd/input/,target=/mnt/input/ \ `
+--mount type=bind,source=pwd/input/,target=/mnt/input/ \
 
-` --mount type=bind,source=pwd/output/,target=/mnt/output/ \ `
+--mount type=bind,source=pwd/output/,target=/mnt/output/ \ 
 
-` -p 9001:9001 \ `
+ -p 9001:9001 \ 
 
-` -d \ `
+ -d \ 
 
-` trollflow2 `
+ trollflow2 
 
 If you want to automatize the installation process you can follow the script provided in this Wiki (see attached image below). 
 
