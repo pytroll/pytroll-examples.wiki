@@ -50,11 +50,11 @@ If we execute `docker image ls` we should get something similar to:
 
 3. Start the **Trollflow2 Docker**
 
-Once the container with both images has been created, we can proceed with setting the folder paths and starting the image 
+Once the container with both images has been created, we can proceed with setting the folder paths and running the image. 
 
 Steps:
 
-If you want to automatize the installation process you can follow this script (see attached image). 
+If you want to automatize the installation process you can follow the script provided in this Wiki (see attached image below). 
 
 
 _Tutorial by @martabalague99_
