@@ -54,6 +54,38 @@ Once the container with both images has been created, we can proceed with settin
 
 Steps:
 
+a) Create the container folder and copy the files 
+
+`sudo rsync -avP ../../shared-docker-files/trollflow2_full_image/* .`
+
+ b) Change user access permission 
+
+ `sudo chown -R [usuari]:[grup] *` 
+
+ `chmod 700 docker_run_trollflow2.sh`
+
+c) Execute the running command 
+
+` docker run \ `
+
+` --name trollflow2 \ `
+
+` -e LOCAL_USER_ID=id -u $USER \ `
+
+` --mount type=bind,source=pwd/config_seviri_hrit/,target=/mnt/config/ \ `
+
+` --mount type=bind,source=pwd/logs/,target=/mnt/logs/ \ `
+
+` --mount type=bind,source=pwd/input/,target=/mnt/input/ \ `
+
+` --mount type=bind,source=pwd/output/,target=/mnt/output/ \ `
+
+` -p 9001:9001 \ `
+
+` -d \ `
+
+` trollflow2 `
+
 If you want to automatize the installation process you can follow the script provided in this Wiki (see attached image below). 
 
 
