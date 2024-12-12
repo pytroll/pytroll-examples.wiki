@@ -64,31 +64,42 @@ a) Create the container folder and copy the files
 
  `chmod 700 docker_run_trollflow2.sh`
 
-c) Execute the running command 
+c) Execute the running command
 
- docker run \
+ ` ./docker_run_trollflow2.sh ` 
 
---name trollflow2 \
+ ` docker run \`
 
--e LOCAL_USER_ID=id -u $USER \
+ `--name trollflow2 \`
 
---mount type=bind,source=pwd/config_seviri_hrit/,target=/mnt/config/ \
+ `-e LOCAL_USER_ID=id -u $USER \`
 
---mount type=bind,source=pwd/logs/,target=/mnt/logs/ \
+ `--mount type=bind,source=pwd/config_seviri_hrit/,target=/mnt/config/ \`
 
---mount type=bind,source=pwd/input/,target=/mnt/input/ \
+ `--mount type=bind,source=pwd/logs/,target=/mnt/logs/ \`
 
---mount type=bind,source=pwd/output/,target=/mnt/output/ \ 
+ `--mount type=bind,source=pwd/input/,target=/mnt/input/ \`
 
- -p 9001:9001 \ 
+ `--mount type=bind,source=pwd/output/,target=/mnt/output/ \`
 
- -d \ 
+ `-p 9001:9001 \`
 
- trollflow2 
+ `-d \`
+
+ `trollflow2`
+
+In order to check if Trollflow2 has been set properly and is running correctly, we should be getting something like: 
+
+`user@machine:~/meteosat/shared-docker-files$ docker ps`
+
+`CONTAINER ID   IMAGE        COMMAND                  CREATED        STATUS        PORTS                    NAMES` 
+
+`5fa6d8cf556b   trollflow2   "/usr/local/bin/entr…"   25 hours ago   Up 25 hours   0.0.0.0:9001->9001/tcp   trollflow2`
+
+
+The default credentials are -> username: username / password: password
+
 
 If you want to automatize the installation process you can follow the script provided in this Wiki (see attached image below). 
 
-
 _Tutorial by @martabalague99_
-
-
