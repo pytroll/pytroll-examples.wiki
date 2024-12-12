@@ -66,7 +66,7 @@ a) Create the container folder and copy the files
 
 c) Execute the running command 
 
-` docker run \
+ docker run \
 
 --name trollflow2 \
 
