@@ -92,14 +92,21 @@ In order to check if Trollflow2 has been set properly and is running correctly, 
 
 `user@machine:~/meteosat/shared-docker-files$ docker ps`
 
-`CONTAINER ID   IMAGE        COMMAND                  CREATED        STATUS        PORTS                    NAMES` 
+`CONTAINER ID  IMAGE     COMMAND                CREATED        STATUS       PORTS           NAMES` 
 
-`5fa6d8cf556b   trollflow2   "/usr/local/bin/entr…"   25 hours ago   Up 25 hours   0.0.0.0:9001->9001/tcp   trollflow2`
+`5fa6d8cf556b  trollflow2 "/usr/local/bin/entr…"  25 hours ago   Up 25 hours  0.0.0.0:9001->9001/tcp trollflow2`
 
+---
+To check if . (Example of the Supervisord website) -> http://127.0.0.1:9001/
 
 The default credentials are -> username: username / password: password
 
 
 If you want to automatize the installation process you can follow the script provided in this Wiki (see attached image below). 
+
+--- 
+
+4. Configuration and Generated 
+
 
 _Tutorial by @martabalague99_
