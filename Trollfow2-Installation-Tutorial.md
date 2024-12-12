@@ -2,7 +2,7 @@ Welcome to the **TROLLFLOW2** Tutorial.
 
 In this wiki you can find all the information about how to set up a Trollflow2 operational environment all through the use of Docker containers.
 
-1. The first step needed is to create a **Pytroll Base Image** or also known as building a Docker Image that contains a Python - Pytroll conda environment. 
+1. The first step needed is to create a **Pytroll Base Image** or also known as building a Docker Image that contains a Python / Pytroll conda environment. 
 
 Steps: 
 
