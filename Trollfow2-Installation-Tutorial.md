@@ -88,7 +88,7 @@ c) Execute the running command
 
  `trollflow2`
 
-In order to check if Trollflow2 has been set properly and is running correctly, we should be getting something like: 
+In order to check if Trollflow2 has been set properly and is running correctly, when doing `docker ps` we should be getting something like: 
 
 `user@machine:~/meteosat/shared-docker-files$ docker ps`
 
@@ -97,16 +97,69 @@ In order to check if Trollflow2 has been set properly and is running correctly, 
 `5fa6d8cf556b  trollflow2 "/usr/local/bin/entr…"  25 hours ago   Up 25 hours  0.0.0.0:9001->9001/tcp trollflow2`
 
 ---
-To check if . (Example of the Supervisord website) -> http://127.0.0.1:9001/
+By following the previous steps we should be able to have the Docker running. We can check the status and runtime of the processes inside the Docker (**msg_0deg_segment_gatherer / msg_0deg_trollflow2 / msg_0deg_trollstalker / nameserver**) through the use of the **Supervisord** Website.
 
-The default credentials are -> username: username / password: password
+![imagen](https://github.com/user-attachments/assets/fb57280a-b995-4423-b576-11685a54f611) 
 
+Example of Supervisord website -> http://127.0.0.1:9001/ (Your IP may be different to this one) with default credentials being -> **username** & **password**
 
-If you want to automatize the installation process you can follow the script provided in this Wiki (see attached image below). 
+If you want to automatize the installation process you can follow this script:
 
---- 
+```
+#!/bin/bash
 
-4. Configuration and Generated 
+BASE_DIR="$HOME/dockers/pytroll"
+PYTROLL_REPO_DIR="$BASE_DIR/repo"
+TROLLFLOW2_DEF_DIR="$BASE_DIR/def/trollflow2"
+TROLLFLOW2_MNT_DIR="$BASE_DIR/mnt/trollflow2"
 
+LOCAL_USER_ID=$(id -u)
+
+mkdir -p "$PYTROLL_REPO_DIR" "$TROLLFLOW2_DEF_DIR" "$TROLLFLOW2_MNT_DIR"
+
+cd "$PYTROLL_REPO_DIR"
+
+git clone https://github.com/nordsat/shared-docker-files.git
+
+sed -i 's/^FROM vic.smhi.se\/smhi-common\/ubuntu:20.04/#FROM vic.smhi.se\/smhi-common\/ubuntu:20.04/' "$PYTROLL_REPO_DIR/shared-docker-files/pytroll_base_image/build_dir/Dockerfile_ubuntu" && \
+sed -i 's/^#FROM ubuntu:latest/FROM ubuntu:latest/' "$PYTROLL_REPO_DIR/shared-docker-files/pytroll_base_image/build_dir/Dockerfile_ubuntu"
+
+docker build -t pytroll_base_image -f "$PYTROLL_REPO_DIR/shared-docker-files/pytroll_base_image/build_dir/Dockerfile_ubuntu" "$PYTROLL_REPO_DIR/shared-docker-files/pytroll_base_image/build_dir"
+
+docker build -t trollflow2 -f "$PYTROLL_REPO_DIR/shared-docker-files/trollflow2_full_image/build_dir/Dockerfile_stable" "$PYTROLL_REPO_DIR/shared-docker-files/trollflow2_full_image/build_dir"
+
+cp -r "$PYTROLL_REPO_DIR/shared-docker-files/trollflow2_full_image/config_seviri_hrit" "$TROLLFLOW2_MNT_DIR/"
+cp -r "$PYTROLL_REPO_DIR/shared-docker-files/trollflow2_full_image/logs" "$TROLLFLOW2_MNT_DIR/"
+cp -r "$PYTROLL_REPO_DIR/shared-docker-files/trollflow2_full_image/input" "$TROLLFLOW2_MNT_DIR/"
+cp -r "$PYTROLL_REPO_DIR/shared-docker-files/trollflow2_full_image/output" "$TROLLFLOW2_MNT_DIR/"
+
+cat <<EOL > "$TROLLFLOW2_DEF_DIR/docker-compose.yaml"
+services:
+  trollflow2:
+    image: trollflow2
+    container_name: trollflow2
+    ports:
+      - "9001:9001"
+    volumes:
+      - $TROLLFLOW2_MNT_DIR/config_seviri_hrit/:/mnt/config/
+      - $TROLLFLOW2_MNT_DIR/logs/:/mnt/logs/
+      - $TROLLFLOW2_MNT_DIR/input/:/mnt/input/
+      - $TROLLFLOW2_MNT_DIR/output/:/mnt/output/
+      # - trollflow2-input:/mnt/input/
+      # - trollflow2-output:/mnt/output/
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "25m"
+        max-file: "3"
+    environment:
+      - ENTORN=DEV
+      - LOCAL_USER_ID=${LOCAL_USER_ID}
+EOL
+
+docker compose -f "$TROLLFLOW2_DEF_DIR/docker-compose.yaml" up -d 
+
+```
 
 _Tutorial by @martabalague99_
