@@ -14,7 +14,7 @@ As an example, we will consider what is inside the `config_seviri_hrit` folder.
 - environment.yaml
 - segment_gatherer.yaml
 - seviri.yaml
-- trollflowe
+- trollflow2_seviri_hrit.yaml
 
 ---
 WARNING! If you would like to decorate the image with a logo, outline of the coasts or a piece of text, it is necessary to first install **pydecorate** on the python-conda environment of the Docker. To do so, we can access the terminal of the docker through the command `docker exec -it trollflow2 /bin/bash `
