@@ -7,8 +7,14 @@ Firstly, we need to understand how to navigate inside the docker. A usual direct
 
 `/home/user/dockers/pytroll/mnt/trollflow2/config_seviri_hrit`
 
-where **mnt** refers to the mount directory for production and **config_seviri_hrit** to the folder where we store the configuration files
+where **mnt** refers to the mount directory for production and **config_seviri_hrit** to the folder where we store the configuration files. We can choose to have as many configuration directories as satellites we want to process data from, or instead create separate dockers for separate satellites.  
 
+As an example, we will consider what is inside the `config_seviri_hrit` folder. 
+- areas.yaml
+- environment.yaml
+- segment_gatherer.yaml
+- seviri.yaml
+- trollflowe
 
 ---
-WARNING! If you would like to decorate the image with a logo, outline of the coasts or a piece of text, first it is necessary to install **pydecorate** on the python-conda environment of the Docker. 
+WARNING! If you would like to decorate the image with a logo, outline of the coasts or a piece of text, it is necessary to first install **pydecorate** on the python-conda environment of the Docker. To do so, we can access the terminal of the docker through the command `docker exec -it trollflow2 /bin/bash `
