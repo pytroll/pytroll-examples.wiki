@@ -4,5 +4,5 @@ Here you can find different pages with tutorials related to the Pytroll world.
 
 - Trollflow2 Installation: https://github.com/pytroll/pytroll-examples/wiki/Trollfow2-Installation-Tutorial
 
-- Trollflow2 Satellite Image Production: https://github.com/pytroll/pytroll-examples/wiki/Trollfow2-Satellite-Image-Tutorial
+- Trollflow2 Satellite Image Generation: https://github.com/pytroll/pytroll-examples/wiki/Trollfow2-Satellite-Image-Generation
 
