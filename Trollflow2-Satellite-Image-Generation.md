@@ -40,27 +40,30 @@ This file contains a list of all the Python packages that are a prerequisite for
 In this file it is defined the name pattern of the satellite files, as well as what files are critical (for example: EPI & PRO files). This file is specific for each kind of satellite.
 ![Captura desde 2024-12-19 09-46-12](https://github.com/user-attachments/assets/f87535ad-c4d4-43b5-a357-bbf1bc45d2ca)
 
-
 ### 4. `trollflow2_seviri_hrit.yaml`
-MOST IMPORTANT FILE! 
+This file is the most important one because in there we can define exactly what composites and datasets will be generated and for how many different regions. 
+
+CAUTION! YAML files are VERY specific about indentation, so even the slightest displacement can translate into an error on the process. An extensive guide on how to write this type of files can be found here &rarr; (link to a new WIKI) 
+
+An example of an operative file is as follows: 
+![Captura desde 2024-12-19 12-19-46](https://github.com/user-attachments/assets/eb7e4195-4baf-4e97-b1b7-c331b5df7e38)
+
+### 5. `supervisord.conf` & `supervisord.pid`
+The Supervisord website is made of two different files. The .conf contains all the specifications of the production chain, so this file is more or less the 'brain' of Trollflow2. The structure is composed of the relative paths and constants that the Pytroll scripts are summoning on. 
+
+### 6. `trollstalker.ini` & `trollstalker_logging.ini`
 
 
+### 7. `/composites`
 
-### 5. `supervisord.conf`
 
-### 6. `supervisord.pid`
+### 8. `/enhancements`
 
-### 7. `trollstalker.ini`
 
-### 8. `trollstalker_logging.ini`
+### 9. `/readers`
 
-### 9. `/composites`
 
-### 10. `/enhancements`
-
-### 11. `/readers`
-
-### 12. `/writers`
+### 10. `/writers`
 
 ---
 
