@@ -51,6 +51,7 @@ An example of an operative file is as follows:
 ### 5. `supervisord.conf` & `supervisord.pid`
 The Supervisord website is made of two different files. The .conf contains all the specifications of the production chain, so this file is more or less the 'brain' of Trollflow2. The structure is composed of the relative paths and constants that the Pytroll scripts are summoning on. 
 
+
 ### 6. `trollstalker.ini` & `trollstalker_logging.ini`
 
 
