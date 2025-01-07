@@ -95,9 +95,16 @@ VIS006:
     nc_key: 'ch1'  
 
 ### 10. `/writers`
-This directory contains the writers, which are the files that specify how the writing (generation) of the images is done. At the moment there are 7 different writers, that have been created specifically for the 7 different types of image extension you can set with Pytroll. 
+This directory contains the writers, which are the files that specify how the writing (generation) of the images is done. At the moment there are 7 different writers, that have been created specifically for the different types of image extension you can set with Pytroll. 
 <ul>
-<li> H </li>
+<li> cf </li>
+<li> geotiff </li>
+<li> simple image (png) </li>
+<li> ninjo tiff</li>
+<li> ninjo geotiff </li>
+<li> mi tiff </li>
+<li> awips tiled </li>
+</ul>
 
 
 
