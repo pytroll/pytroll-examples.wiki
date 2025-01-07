@@ -9,7 +9,7 @@ First, we need to understand how to navigate inside the docker. A usual director
 
 where **mnt** refers to the mount directory for production and **config_seviri_hrit** the folder where we store the configuration files. We can choose to have as many configuration directories as satellites we want to process data from, or instead create separate dockers for separate satellites.  
 
-As an example, we will consider what is inside the `CONFIG_SEVIRI_HRIT` folder. In there we should find the following information: 
+As an example, we will consider what is inside the `config_seviri_hrit` folder. In there we should find the following information: 
 
 - areas.yaml
 - environment.yaml
@@ -33,11 +33,11 @@ This file contains a set of predefined areas to be used for resampling purposes.
 
 ### 2. `environment.yaml` 
 This file contains a list of all the Python packages that are a prerequisite for the full processing. It should look something like: 
-![Captura desde 2024-12-19 09-44-19](https://github.com/user-attachments/assets/aa8c5466-0cf6-4fe9-948a-8247a968142f)
+![Captura des de 2024-12-19 09-44-19](https://github.com/user-attachments/assets/aa8c5466-0cf6-4fe9-948a-8247a968142f)
 
 ### 3. `segment_gatherer.yaml`
 In this file it is defined the name pattern of the satellite files, as well as what files are critical (for example: EPI & PRO files). This file is specific for each kind of satellite.
-![Captura desde 2024-12-19 09-46-12](https://github.com/user-attachments/assets/f87535ad-c4d4-43b5-a357-bbf1bc45d2ca)
+![Captura des de 2024-12-19 09-46-12](https://github.com/user-attachments/assets/f87535ad-c4d4-43b5-a357-bbf1bc45d2ca)
 
 ### 4. `trollflow2_seviri_hrit.yaml` &rarr; EDITABLE
 This file is the most important one because in there we can define exactly what composites and datasets will be generated and for how many different regions. 
@@ -47,7 +47,7 @@ CAUTION! YAML files are VERY specific about indentation, so even the slightest d
 **WARNING!** If you would like to decorate the image with a logo, outline of the coasts or a piece of text, it is necessary to first install **pydecorate** on the python-conda environment of the Docker. To do so, we can access the terminal of the docker through the command `docker exec -it trollflow2 /bin/bash ` and then enter `conda install pydecorate` or `pip install pydecorate`.
 
 An example of an operative file is as follows: 
-![Captura desde 2024-12-19 12-19-46](https://github.com/user-attachments/assets/eb7e4195-4baf-4e97-b1b7-c331b5df7e38)
+![Captura des de 2024-12-19 12-19-46](https://github.com/user-attachments/assets/eb7e4195-4baf-4e97-b1b7-c331b5df7e38)
 
 ### 5. `supervisord.conf` &rarr; EDITABLE
 The Supervisord website is made of a `.conf` file that contains all the specifications of the production chain, so this file is more or less the 'brain' of Trollflow2. The structure is composed of the relative paths and constants that the Pytroll scripts are summoning on. The important steps to change are the `http_server` specifications and the `serverurl` extension.  
@@ -69,12 +69,36 @@ These files contain the parameters needed for the correct reception of the satel
 This directory and following 3 can be found inside the Satpy repository. This one contains all the .yaml composites files for each different satellite. Each file has a set of requisites for the different composites we can define. The full tutorial on how to generate an enhancement can be found here &rarr; [Trollflow2 Composites & Enhancements Tutorial](https://github.com/pytroll/pytroll-examples/wiki/Trollflow2-Composites-Enhancements-Tutorial)
 
 ### 8. `/enhancements` &rarr; EDITABLE
-This next directory contains the files related to the enhancements (e.g. colorized images). The first initial thought would be to consider it being the same as the composite one. However, the most important file in this case is the **generic.yaml**, which contains the enhancement requisites that are common for all satellites.
+This next directory contains the files related to the enhancements (e.g. colourized images). The first initial thought would be to consider it being the same as the composite one. However, the most important file in this case is the **generic.yaml**, which contains the enhancement requisites that are common for all satellites. This file is the first by priority that will be searched for and implemented in the chain of image generation. The generic file looks something like this: 
+
+![Captura des de 2025-01-07 12-48-50](https://github.com/user-attachments/assets/ebd7f4ab-b796-4086-813a-7bbd2afae372)
 
 ### 9. `/readers`
-This directory contains the readers, which are 
+This directory contains the readers, which are the files that specify the default channels each different satellite uses, as well as file patterns, wavelengths and resolution of each channel. 
+This is an example of the 0.6 Visible Channel extracted from `seviri_l1b_nc.yaml`. 
+
+VIS006:  
+    name: VIS006  
+    resolution: 3000.403165817  
+    wavelength: [0.56, 0.635, 0.71]  
+    calibration:  
+      reflectance:  
+        standard_name: toa_bidirectional_reflectance  
+        units: "%"  
+      radiance:  
+        standard_name: toa_outgoing_radiance_per_unit_wavenumber  
+        units: mW m-2 sr-1 (cm-1)-1  
+      counts:  
+        standard_name: counts  
+        units: count  
+    file_type: seviri_l1b_nc  
+    nc_key: 'ch1'  
 
 ### 10. `/writers`
-This directory 
+This directory contains the writers, which are the files that specify how the writing (generation) of the images is done. At the moment there are 7 different writers, that have been created specifically for the 7 different types of image extension you can set with Pytroll. 
+<ul>
+<li> H </li>
+
+
 
 
