@@ -18,11 +18,30 @@ Since we establish that in this tutorial we will be working with MSG HRIT SEVIRI
 ### Step 2. Definition of area
 
 For this second step we need to refer to the `areas.yaml` file we should have inside the same folder. And indeed, we are selecting an area in a file based on the definition of such area inside a different file.  
-If we take a look inside areas.yaml, we can find the following information:
+If we take a look inside areas.yaml, we can find the following information:  
 
-We can either select one of the predefined areas Pytroll offers, or create a custom one. If you want to create a custom one, it is possible if you know the parameters that define 
+![Captura desde 2025-01-08 11-21-05](https://github.com/user-attachments/assets/462e6653-e0a3-424c-9317-6c9d68aa2034)
 
-### Step 3. Definition of products
+We can either select one of the predefined areas Pytroll offers, or create a custom one. If you want to create a custom one, it is possible if you know the parameters that define such area. 
+
+euro1:  
+description: Euro 4km area - Europe  
+projection:  
+proj: stere  
+ellps: bessel  
+lat_0: 90.0  
+lon_0: 14.0  
+lat_ts: 60.0  
+shape:  
+height: 4096  
+width: 4096  
+area_extent:  
+lower_left_xy: [-2717181.7304994687, -5571048.14031214]  
+upper_right_xy: [1378818.2695005313, -1475048.1403121399]  
+
+### Step 3. Definition of products  
+In this third section is where we can select which product will get developed. The main principle is basically writing the standard name of a composite, which is usually the same as the product name. After that we should repeat the following information for as many types of image formats as we wish to have.
+* Overlay: Coast and border lines can be added on the images. For that, in the folder where we assign `/mnt/shapes` inside the container, id 
 
 ![Captura desde 2025-01-07 15-24-06](https://github.com/user-attachments/assets/09bca872-4aee-47ea-b4e8-1919855631cd)
 
