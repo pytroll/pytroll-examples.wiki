@@ -28,7 +28,7 @@ In this example, we are using the GenericCompositor, which deals with creating b
 
 
 ## 3. Checking both are aligned and correct
-Check the errors and 
+Check for errors on the log files 
 ***
 
 
