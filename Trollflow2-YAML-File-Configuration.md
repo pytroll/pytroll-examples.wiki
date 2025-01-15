@@ -45,10 +45,29 @@ In this third section is where we can select which product will get developed. T
 
 ![Captura desde 2025-01-07 15-24-06](https://github.com/user-attachments/assets/09bca872-4aee-47ea-b4e8-1919855631cd)
 
-* 
+* The skeleton of a product usually follows this pattern:
+  - Formats 
+    - Format and writer of the format
+    - Overlay
+      - Coast directory
+      - Colour
+      - Resolution
+      - Width 
+    - Decorations
+      - Text
+      - Text alignment
+      - Font
+      - Font_size
+      - Height
+      - Background colour
+      - Background opacity
+      - Line (colour of the font)
+  - sunzen_maximum_angle (if necessary)  
+
+!! It is VERY IMPORTANT to make sure the spacing between rows always follows this hierarchy, so the best option is to edit the file through Visual Studio Code or any software that lets you clearly see how many spaces are between characters. 
 
 ### Step 4. Definition of workers
-In the last step of the YAML file configuration for Trollflow2, we need to specify which python plugins are needed in order to execute the satpy commands. The basic structure is through using workers, and the minimum needed are the following ones:
+In the last step of the YAML file configuration for Trollflow2, we need to specify which Python plugins are needed in order to execute the Satpy commands. The basic structure is through using workers, and the minimum needed are the following ones:
 ![Captura desde 2025-01-07 15-25-23](https://github.com/user-attachments/assets/10e24ba5-9a33-42a0-bae3-55388f312e4b)  
 
-First, we create the satpy scene and check the sun zenith angle. After that, the composites are loaded and the data is resampled. Finally, the datasets are saved and the FilePublisher is the last plugin called, which closes the project and makes sure all the files have been generated and dumped on the output folder correctly.
+First, we create the Satpy scene and check the sun zenith angle. After that, the composites are loaded and the data is resampled. Finally, the datasets are saved and the FilePublisher is the last plugin called, which closes the project and makes sure all the files have been generated and dumped on the output folder correctly.
