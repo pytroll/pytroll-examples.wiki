@@ -41,12 +41,14 @@ upper_right_xy: [1378818.2695005313, -1475048.1403121399]
 
 ### Step 3. Definition of products  
 In this third section is where we can select which product will get developed. The main principle is basically writing the standard name of a composite, which is usually the same as the product name. After that we should repeat the following information for as many types of image formats as we wish to have.
-* Overlay: Coast and border lines can be added on the images. For that, in the folder where we assign `/mnt/shapes` inside the container, id 
+* Overlay: Coast and border lines can be added on the images. For that, we assign `/mnt/shapes` inside the container to a folder where we should have the following package dumped: [Shoreline / Coastline Data](https://www.ngdc.noaa.gov/mgg/shorelines/). It is also important to note that this folder is created through the Dockerbuild file (for more in depth explanation check out [Trollflow2 Installation Tutorial](https://github.com/pytroll/pytroll-examples/wiki/Trollflow2-Installation-Tutorial))
 
 ![Captura desde 2025-01-07 15-24-06](https://github.com/user-attachments/assets/09bca872-4aee-47ea-b4e8-1919855631cd)
 
+* 
+
 ### Step 4. Definition of workers
+In the last step of the YAML file configuration for Trollflow2, we need to specify which python plugins are needed in order to execute the satpy commands. The basic structure is through using workers, and the minimum needed are the following ones:
+![Captura desde 2025-01-07 15-25-23](https://github.com/user-attachments/assets/10e24ba5-9a33-42a0-bae3-55388f312e4b)  
 
-This is the last step of the file and it should usually look like this:
-![Captura desde 2025-01-07 15-25-23](https://github.com/user-attachments/assets/10e24ba5-9a33-42a0-bae3-55388f312e4b)
-
+First, we create the satpy scene and check the sun zenith angle. After that, the composites are loaded and the data is resampled. Finally, the datasets are saved and the FilePublisher is the last plugin called, which closes the project and makes sure all the files have been generated and dumped on the output folder correctly.
