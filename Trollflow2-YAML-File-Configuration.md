@@ -22,7 +22,7 @@ If we take a look inside areas.yaml, we can find the following information:
 
 ![Captura desde 2025-01-08 11-21-05](https://github.com/user-attachments/assets/462e6653-e0a3-424c-9317-6c9d68aa2034)
 
-We can either select one of the predefined areas Pytroll offers, or create a custom one. If you want to create a custom one, it is possible if you know the parameters that define such area. 
+We can either select one of the predefined areas Pytroll offers, or create a custom one. If you want to create a custom one, it is possible if you know the parameters that define such area. Here is an example of a predefined area for Europe. 
 
 euro1:  
 description: Euro 4km area - Europe  
@@ -41,7 +41,7 @@ upper_right_xy: [1378818.2695005313, -1475048.1403121399]
 
 ### Step 3. Definition of products  
 In this third section is where we can select which product will get developed. The main principle is basically writing the standard name of a composite, which is usually the same as the product name. After that we should repeat the following information for as many types of image formats as we wish to have.
-* Overlay: Coast and border lines can be added on the images. For that, we assign `/mnt/shapes` inside the container to a folder where we should have the following package dumped: [Shoreline / Coastline Data](https://www.ngdc.noaa.gov/mgg/shorelines/). It is also important to note that this folder is created through the Dockerbuild file (for more in depth explanation check out [Trollflow2 Installation Tutorial](https://github.com/pytroll/pytroll-examples/wiki/Trollflow2-Installation-Tutorial))
+* Overlay: Coast and border lines can be added on the images. For that, we assign `/mnt/shapes` inside the container to a folder where we should have the following package dumped: [Shoreline / Coastline Data](https://www.ngdc.noaa.gov/mgg/shorelines/). It is also important to note that this folder is created through the `Dockerbuild` file (for more in depth explanation check out [Trollflow2 Installation Tutorial](https://github.com/pytroll/pytroll-examples/wiki/Trollflow2-Installation-Tutorial))
 
 ![Captura desde 2025-01-07 15-24-06](https://github.com/user-attachments/assets/09bca872-4aee-47ea-b4e8-1919855631cd)
 
