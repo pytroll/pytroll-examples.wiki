@@ -19,7 +19,7 @@ In the `seviri.yaml` file, the composite should look like this:
 
 ![Captura desde 2025-01-15 10-54-56](https://github.com/user-attachments/assets/d335afe5-f54b-442d-a34f-e0699d1f2b39)
 
-In this example, we are using the GenericCompositor, which deals with creating basic single channel and RGB composites. Refer to [Satpy Composites](https://satpy.readthedocs.io/en/stable/composites.html) for all the available composites. Another interesting one to use is the SingleBandCompositor which keeps the attributes such as units, or the DifferenceCompositor that calculates the difference between two datasets.
+In this example, we are using the GenericCompositor, which deals with creating basic single channel and RGB composites. Refer to [Satpy Composites](https://satpy.readthedocs.io/en/stable/composites.html) for all the available composites. Another interesting one to use is the SingleBandCompositor which keeps the attributes, e.g. units, or the DifferenceCompositor that calculates the difference between two datasets. 
 
 
 ## 2. Generating the enhancement
