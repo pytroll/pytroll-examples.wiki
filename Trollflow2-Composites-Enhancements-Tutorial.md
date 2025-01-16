@@ -23,11 +23,15 @@ In this example, we are using the GenericCompositor, which deals with creating b
 
 
 ## 2. Generating the enhancement
-IMPORTANT! The enhancements should be edited first via the `generic.yaml` file. Any new composite has to be created on this file, even though each different satellite will have a specific file, like the `seviri.yaml`. The enhancements are the only case where 
+IMPORTANT! The enhancements should be edited first via the `generic.yaml` file. Any new composite has to be created on this file, even though each different satellite will have a specific file, like for `seviri.yaml`. The enhancements are the only case where both 
 
 
-## 3. Checking both are aligned and correct
-Check for errors or warnings on the trollflow2 service `LOG` file. 
+## 3. Check the results 
+Check for errors or warnings on the trollflow2 service `LOG` file. The most common type of errors are the following:
+* Missing a resampling 
+
+* 
+
 ***
 
 
