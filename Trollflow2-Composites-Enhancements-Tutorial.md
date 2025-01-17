@@ -1,5 +1,6 @@
-Welcome to this Wiki page!  
-### In here you will find all the information related with generating composites and making enhancements to Satellite Imagery through the use of Trollflow2.  
+_Welcome to this Wiki page!_
+
+In here you will find all the information related with generating composites and making enhancements to Satellite Imagery through the use of Trollflow2.  
 Since the steps are relatively similar for all cases, we will explain steps by step how to create a MSG SEVIRI HRIT composite that also has an enhancement associated to it.  
 
 ## 1. Generating the composite  
@@ -23,7 +24,7 @@ In this example, we are using the GenericCompositor, which deals with creating b
 
 
 ## 2. Generating the enhancement
-IMPORTANT! The enhancements should be edited first via the `generic.yaml` file. Any new composite has to be created on this file, even though each different satellite will have a specific file, like for `seviri.yaml`. The enhancements are the only case where both 
+IMPORTANT! The enhancements should be edited first via the `generic.yaml` file. Any new composite has to be created on this file, even though each different satellite will have a specific file, like for `seviri.yaml`. The enhancements are the only case where both files are relevant. All the different types of enhancements are listed here [Enhancements](https://satpy.readthedocs.io/en/stable/enhancements.html). 
 
 
 ## 3. Check the results 
