@@ -64,7 +64,7 @@ In this third section is where we can select which product will get developed. T
       - Line (colour of the font)
   - sunzen_maximum_angle (if necessary)  
 
-!! It is VERY IMPORTANT to make sure the spacing between rows always follows this hierarchy, so the best option is to edit the file through Visual Studio Code or any software that lets you clearly see how many spaces are between characters. 
+!! It is VERY IMPORTANT to make sure the spacing between rows always follows this hierarchy, so the best option is to edit the file through Visual Studio Code or any software that lets you clearly see how many spaces are between characters. If not, Trollflow2 will return an Error that usually relates to `/t` or `/n`. 
 
 ### Step 4. Definition of workers
 In the last step of the YAML file configuration for Trollflow2, we need to specify which Python plugins are needed in order to execute the Satpy commands. The basic structure is through using workers, and the minimum needed are the following ones:
