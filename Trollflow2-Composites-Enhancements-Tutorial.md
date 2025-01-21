@@ -20,13 +20,18 @@ In the `seviri.yaml` file, the composite should look like this:
 
 ![Captura desde 2025-01-15 10-54-56](https://github.com/user-attachments/assets/d335afe5-f54b-442d-a34f-e0699d1f2b39)
 
-In this example, we are using the GenericCompositor, which deals with creating basic single channel and RGB composites. Refer to [Satpy Composites](https://satpy.readthedocs.io/en/stable/composites.html) for all the available composites. Another interesting one to use is the SingleBandCompositor which keeps the attributes, e.g. units, or the DifferenceCompositor that calculates the difference between two datasets. 
+In this example, we are using the GenericCompositor, which deals with creating basic single channel and RGB composites. Refer to [Satpy Composites](https://satpy.readthedocs.io/en/stable/composites.html) for all the available composites. Another interesting one to use is the SingleBandCompositor which keeps the attributes, e.g. units, or the DifferenceCompositor that calculates the difference between two datasets.  
+
+The order and indentation, as usual, have a big impact. For example, if the channel order is different, the final image may be altered, since the order should follow RGB (we are basically telling the program which channel gets assigned to red, which to green and which to blue). 
+
+> If the indentation is not correct, the usual error displayed mentions a line that either has `/t` or `/n`. 
 
 ## 2. Generating the enhancement
-IMPORTANT! The enhancements should be edited first via the `generic.yaml` file. Any new composite has to be created on this file, even though each different satellite will have a specific file, like for `seviri.yaml`. The enhancements are the only case where both files are relevant. 
+IMPORTANT! The enhancements should be edited first via the `generic.yaml` file. Any new composite has to be created on this file, even though each different satellite will have a specific file, like for `seviri.yaml`. The enhancements are the only case where both files are relevant.
 ![Captura desde 2025-01-21 10-31-07](https://github.com/user-attachments/assets/d5d9f092-34af-4c0e-b360-b1c7376140e5)
 
-All the different types of enhancements are listed here [Enhancements](https://satpy.readthedocs.io/en/stable/enhancements.html). Some of the common enhancing methods are: stretching, histograms, gamma correction, etc. 
+All the different types of enhancements are listed here [Enhancements](https://satpy.readthedocs.io/en/stable/enhancements.html). Some of the common enhancing methods are: stretching, histograms, gamma correction, etc.  
+The common practise for this type of enhancements is to adjust the intensity of it through key arguments, or what is known as kwargs.
 
 IMPORTANT! The standard_name of the composite should be the same across all files.  
 The tag name assigned to the composite, like in this case "natural_color_default" can be any name. Instead, the standard_name: 'natural_color' is the one that has to be conserved. 
