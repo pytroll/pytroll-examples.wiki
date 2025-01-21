@@ -43,4 +43,4 @@ Check for errors or warnings on the trollflow2 service `LOG` file. The most comm
 
 * A composite stated in the Trollflow2 config file is not generated, and a warning message appears: the dataset is not available. This is mainly due to the standard_name of a composite not being the same across all files, or the new composite is missing in the composites and enhancement configuration files, respectively. 
 
-
+_Tutorial by @martabalague99_
