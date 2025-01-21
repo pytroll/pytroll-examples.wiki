@@ -71,3 +71,5 @@ In the last step of the YAML file configuration for Trollflow2, we need to speci
 ![Captura desde 2025-01-07 15-25-23](https://github.com/user-attachments/assets/10e24ba5-9a33-42a0-bae3-55388f312e4b)  
 
 First, we create the Satpy scene and check the sun zenith angle. After that, the composites are loaded and the data is resampled. Finally, the datasets are saved and the FilePublisher is the last plugin called, which closes the project and makes sure all the files have been generated and dumped on the output folder correctly.
+
+_Tutorial by @martabalague99_
