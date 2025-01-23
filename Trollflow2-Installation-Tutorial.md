@@ -101,8 +101,6 @@ By following the previous steps we should be able to have the Docker running. We
 
 ![imagen](https://github.com/user-attachments/assets/fb57280a-b995-4423-b576-11685a54f611) 
 
-Example of Supervisord website &rarr; http://127.0.0.1:9001/ (Your IP may be different to this one) with default credentials being &rarr; **username** & **password**
-
 If you want to automatize the installation process you can follow this script:
 
 ```
