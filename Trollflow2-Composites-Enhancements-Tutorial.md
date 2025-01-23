@@ -28,6 +28,7 @@ The order and indentation, as usual, have a big impact. For example, if the chan
 
 ## 2. Generating the enhancement
 IMPORTANT! The enhancements should be edited first via the `generic.yaml` file. Any new composite has to be created on this file, even though each different satellite will have a specific file, like for `seviri.yaml`. The enhancements are the only case where both files are relevant.
+
 ![Captura desde 2025-01-21 10-31-07](https://github.com/user-attachments/assets/d5d9f092-34af-4c0e-b360-b1c7376140e5)
 
 All the different types of enhancements are listed here [Enhancements](https://satpy.readthedocs.io/en/stable/enhancements.html). Some of the common enhancing methods are: stretching, histograms, gamma correction, etc.  
