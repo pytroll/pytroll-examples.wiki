@@ -47,7 +47,8 @@ CAUTION! YAML files are VERY specific about indentation, so even the slightest d
 **WARNING!** If you would like to decorate the image with a logo, outline of the coasts or a piece of text, it is necessary to first install **pydecorate** on the python-conda environment of the Docker. To do so, we can access the terminal of the docker through the command `docker exec -it trollflow2 /bin/bash ` and then enter `conda install pydecorate` or `pip install pydecorate`.
 
 An example of an operative file is as follows: 
-![Captura des de 2024-12-19 12-19-46](https://github.com/user-attachments/assets/eb7e4195-4baf-4e97-b1b7-c331b5df7e38)
+![Captura desde 2025-01-24 11-30-56](https://github.com/user-attachments/assets/474b0085-5c06-4e02-8aac-e985ca283f20)
+
 
 ### 5. `supervisord.conf` &rarr; EDITABLE
 The Supervisord website is made of a `.conf` file that contains all the specifications of the production chain, so this file is more or less the 'brain' of Trollflow2. The structure is composed of the relative paths and constants that the Pytroll scripts are summoning on. The important steps to change are the `http_server` specifications and the `serverurl` extension.  
